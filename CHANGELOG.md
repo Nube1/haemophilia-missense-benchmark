@@ -54,5 +54,7 @@ No analysis code, result table or figure content is changed.
   the drawn content is untouched.
 - `provenance/haemophilia-v1.1.0.patch` regenerated without author names; see
   `provenance/upstream_commit.txt`.
-- The repository is published as a single commit without version tags, because
-  the earlier commits named the authors.
+- The repository is published without its earlier commits or version tags,
+  because those commits named the authors.
+- `README.md` rewritten to state the main result first, show Figures 1, 2 and 5,
+  and put the check that needs no restricted data before the full pipeline.

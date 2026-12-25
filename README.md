@@ -1,58 +1,105 @@
 # Missense-effect scores and historical factor-activity categories in haemophilia A and B
 
-Analysis code, aggregate result tables and figures for an exploratory
-retrospective benchmark of computational missense-effect scores against
-historical factor-activity categories in *F8* and *F9*.
+Code, result tables and figures for a retrospective benchmark that asks one
+question: do computational missense-effect scores rank historically severe
+*F8* and *F9* substitutions above moderate ones?
 
-Author names and affiliation are withheld while the manuscript is under
-double-blind peer review.
+**They do, but only weakly.** AlphaMissense, the best of the four scores
+tested, separates severe from moderate substitutions with an AUROC of 0.594 in
+*F8* (n = 855) and 0.621 in *F9* (n = 386), where 0.5 is chance. The same
+scores separate curated pathogenic from benign assertions almost perfectly
+(AUROC 0.97 to 1.00). Good performance on pathogenicity therefore does not
+imply good performance on severity, and features taken from the AlphaFold
+reference models do not improve it.
 
-> **Status:** manuscript submitted. The DOI for this archived release is minted
-> at submission and added here and to the manuscript's data-availability
-> statement before publication.
+## Main result
 
-## What this repository answers
+<p align="center">
+  <img src="review2026/figures/Figure_2_Endpoints.png" width="560"
+       alt="Three stacked panels of AUROC values with 95% intervals for four scores in F8 and F9. Panel A, severe versus moderate, sits just above 0.5. Panel B, severe versus all other categories, sits between 0.5 and 0.75. Panel C, curated assertions, sits near 1.0 for AlphaMissense and REVEL.">
+</p>
 
-Three endpoints are kept strictly apart, because they are not interchangeable:
+The figure above (Figure 2 of the manuscript) shows the AUROC of each score
+with its 95% interval; the dotted line marks chance. Panel A is the primary
+endpoint, severe against moderate. Every score lies close to the chance line in
+both genes. Panel B adds the mild category to the comparison group, which
+raises the values but rests on a field the two source workbooks define
+differently, so it is reported as descriptive only. Panel C shows the curated
+ClinGen assertions, where AlphaMissense and REVEL approach 1.0. Read together,
+the three panels give the main finding: how well these tools appear to perform
+depends mainly on which endpoint is measured.
 
-1. **Pathogenicity classification** — discrimination of curated ClinGen
-   pathogenic/likely pathogenic from benign/likely benign assertions, which is
-   high (AUROC 0.97–1.00) but measured on small, non-independent samples.
-2. **Historical severity category** — the primary endpoint: ranking historically
-   severe above moderate single-category substitutions. AlphaMissense reaches
-   AUROC 0.594 (*F8*, n=855) and 0.621 (*F9*, n=386).
-3. **Measured coagulation-factor activity** — correlation with published
-   recombinant activity in small selected variant sets.
+Table 1 gives the values behind panels A and C.
 
-High performance on (1) does not carry over to (2). Features computed from the
-AlphaFold reference models do not consistently improve (2): the cross-validated
-seventeen-feature model reaches 0.600 (*F8*) and 0.544 (*F9*) out of fold,
-against AlphaMissense alone at 0.594 and 0.621.
+**Table 1.** AUROC (95% interval) by endpoint, gene and score.
 
-## Layout
+| Score | Severe vs moderate, *F8* (n = 855) | Severe vs moderate, *F9* (n = 386) | Curated assertions, *F8* (n = 66) | Curated assertions, *F9* (n = 45) |
+|---|---|---|---|---|
+| AlphaMissense | 0.594 (0.555 to 0.633) | 0.621 (0.562 to 0.679) | 0.997 (0.985 to 1.000) | 0.969 (0.882 to 1.000) |
+| REVEL | 0.556 (0.518 to 0.594) | 0.586 (0.526 to 0.648) | 0.979 (0.946 to 1.000) | 0.988 (0.952 to 1.000) |
+| Negative BLOSUM62 | 0.524 (0.483 to 0.564) | 0.577 (0.523 to 0.629) | 0.674 (0.512 to 0.825) | 0.647 (0.449 to 0.851) |
+| AlphaFold pLDDT | 0.554 (0.513 to 0.596) | 0.547 (0.487 to 0.606) | 0.895 (0.784 to 0.985) | 0.633 (0.280 to 0.900) |
 
-```
-review2026/
-  reanalyse.py                 primary endpoint, within-position analysis, selected assays, Figures 1–3
-  structural_features.py       structural/physicochemical benchmark and models, Figure 5  (supplement S7)
-  haemophilia_pymol_session.py PyMOL session behind Figure 4 and supplementary Figure S2
-  audit_rows.py                private source-row provenance trace (restricted inputs, see data/README.md)
-  check_revision.py            assertions that reproduce every published number from the tables
-  results/                     aggregate tables behind every reported number (no per-variant labels)
-  figures/                     Figures 1-3 as vector PDF plus 250 dpi PNG; Figures 4, 5 and S2 as 300 dpi PNG
-  manuscript.md                revision-1.1 manuscript text, retained for provenance
-  references.txt               reference list, numbered as submitted
-data/README.md                 where every input file must be placed
-provenance/                    v1.1.0 format-patch (author names removed) and the upstream commit hash
-```
+Intervals are percentile intervals from 2,500 bootstrap draws that resample
+residues, so substitutions at the same position stay together. The curated
+samples are small and are not independent of the scores, because computational
+evidence is one of the criteria used to make those assertions.
 
-## Reproduce
+Two further checks agree with this result:
+
+- **Within one position.** Where a single residue carries both a severe and a
+  moderate substitution (110 positions in *F8*, 61 in *F9*), AlphaMissense
+  ranks the pair correctly with probability 0.546 (0.470 to 0.625) in *F8* and
+  0.622 (0.514 to 0.726) in *F9*.
+- **Measured activity.** In small published sets of recombinant variants, the
+  rank correlation between AlphaMissense and loss of activity is 0.41 (−0.18 to
+  0.81) for 16 factor VIII variants and 0.86 (0.56 to 0.96) for 9 factor IX
+  variants. The intervals are wide, and the variant sets are small and
+  selected.
+
+## Does protein structure help?
+
+<p align="center">
+  <img src="review2026/figures/Figure_5_Structure_vs_scores.png" width="640"
+       alt="Four panels of AUROC values with 95% intervals for published scores, structural features and cross-validated models, for factor VIII and factor IX, across all substitutions and within position. All values lie between about 0.45 and 0.65.">
+</p>
+
+The second figure (Figure 5 of the manuscript) places thirteen structural and
+physicochemical features beside the four published scores. Grey points are the
+published scores, blue squares are single features such as burial and packing
+density, and red diamonds are models that combine them. Burial alone reaches
+0.608 in *F8*, about the same as AlphaMissense. Combining all seventeen
+features gives a cross-validated AUROC of 0.600 (0.563 to 0.638) in *F8* and
+0.544 (0.483 to 0.608) in *F9*, against 0.594 and 0.621 for AlphaMissense
+alone. Structure taken from the reference models does not
+consistently improve discrimination.
+
+## Check the numbers without the restricted data
+
+A reader who does not hold the source workbooks can still confirm every
+reported value. One script reads the result tables in this repository and
+stops with an error if any published number fails to reproduce.
 
 ```sh
 git clone <repository-url> haemophilia-missense-benchmark
 cd haemophilia-missense-benchmark
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
+python review2026/check_revision.py
+```
+
+The script confirms the eligibility counts, the severe-versus-moderate AUROCs
+in Table 1, the within-position values, that the within-position negative
+control (pLDDT) equals 0.500 exactly, that no cross-validated value exceeds its
+in-sample fit, and that models trained on shuffled labels return to chance. It
+prints two lines that say the checks passed.
+
+## Run the full analysis
+
+The full pipeline needs the inputs listed in [`data/README.md`](data/README.md),
+some of which are restricted (see below).
+
+```sh
 conda install -c conda-forge pymol-open-source   # or another PyMOL build
 
 # 1. primary endpoint, within-position analysis, selected assays, Figures 1-3
@@ -62,68 +109,95 @@ python review2026/reanalyse.py
 python review2026/structural_features.py \
     <trace.csv.gz> <AF-P00451-F1.cif> <AF-P00740-F1.cif> <P00451.txt> <P00740.txt>
 
-# 3. verify that every published number reproduces
+# 3. confirm that every published number reproduces
 python review2026/check_revision.py
 ```
 
-`check_revision.py` is the entry point for a reviewer who does not hold the
-restricted inputs. It asserts the eligibility counts, that the four published
-AUROCs in Table 1 reproduce from the same trace, that the within-position
-negative controls sit at exactly 0.500, that every cross-validated value sits
-below its apparent in-sample fit, and that permuted labels return the model to
-chance. It reads only the committed aggregate tables.
+Random seeds are fixed in the scripts (`20261222`). Step 2 takes a few minutes;
+most of that time goes to the nested cross-validation and the within-position
+bootstrap. The direction of every structural feature is fixed in the script
+before any AUROC is computed, and UniProt `VARIANT` and `MUTAGEN` records are
+left out so that no feature can carry the outcome label.
 
-Seeds are fixed in the scripts (`20261222`). Runtime for step 2 is a few
-minutes, dominated by the nested cross-validation and the within-position
-bootstrap. Figure directions for every feature are fixed in the script before
-any AUROC is computed, and UniProt `VARIANT` and `MUTAGEN` records are excluded
-so that no structural feature carries the outcome label.
+## How the variants were selected
 
-## Figures
+<p align="center">
+  <img src="review2026/figures/Figure_1_Eligibility.png" width="560"
+       alt="Two parallel flow charts, one for F8 and one for F9, showing source records narrowing step by step to the primary matched sets of 855 and 386 substitutions.">
+</p>
 
-Figures 1-3 are written as vector PDF and as 250 dpi PNG. Figure 4 and
-supplementary Figure S2 are PyMOL renders and exist as 300 dpi PNG only.
-Figure 5 is drawn with matplotlib and is currently committed as 300 dpi PNG
-only; a vector PDF can be regenerated by rerunning `structural_features.py`.
+The flow chart (Figure 1 of the manuscript) follows the source records down to
+the analysed sets. Of 4,050 *F8* and 1,399 *F9* records, 1,803 and 755 are
+missense. After reference mapping, rows that give the same protein change are merged,
+which leaves 1,748 and 702 unique substitutions, of which 1,491 and 538 carry exactly one severity
+category. Keeping only severe and moderate, and only substitutions with all
+four scores, leaves the primary sets of 855 and 386.
+
+## What is in the repository
+
+```
+review2026/
+  reanalyse.py                 primary endpoint, within-position analysis, selected assays, Figures 1-3
+  structural_features.py       structural and physicochemical benchmark and models, Figure 5
+  haemophilia_pymol_session.py PyMOL session behind Figure 4 and supplementary Figure S2
+  audit_rows.py                traces each analysed row to its source row (needs restricted inputs)
+  check_revision.py            confirms every published number from the result tables
+  results/                     aggregate tables behind every reported number (no per-variant labels)
+  figures/                     Figures 1-3 as vector PDF and 250 dpi PNG; Figures 4, 5 and S2 as 300 dpi PNG
+  manuscript.md                manuscript text at revision 1.1, kept as a record
+  references.txt               reference list, numbered as submitted
+data/README.md                 where every input file must be placed
+provenance/                    record of the version 1.1.0 changes (author names removed)
+```
+
+Figure 5 is stored as PNG only; rerunning `structural_features.py` writes a
+vector copy. Figure 4 and supplementary Figure S2 are PyMOL renders and exist
+as PNG only.
 
 ## Data availability and restrictions
 
-**No input data are distributed here.** `data/README.md` lists every input and
-where it must be placed.
+**No input data are distributed here.** [`data/README.md`](data/README.md)
+lists every input and where to place it.
 
-- **Publicly available inputs** — AlphaMissense, AlphaFold DB v6, the UCSC REVEL
-  track, ClinGen, ProteinGym, MaveDB and UniProtKB — are linked, not
-  redistributed. Retrieval URLs and SHA-256 checksums are recorded in
+- **Public inputs** are linked, not copied: AlphaMissense, AlphaFold DB v6, the
+  UCSC REVEL track, ClinGen, ProteinGym, MaveDB and UniProtKB. Download
+  addresses and SHA-256 checksums are in
   `review2026/results/source_manifest.csv` and
   `review2026/results/ucsc_sources.tsv`.
-- **Restricted inputs** — the CDC CHAMP and CHBMP 2022 workbooks and the
-  EAHAD/LOVD feeds — must be obtained from their providers under their own
-  data-use conditions. CDC files are for statistical analysis only; attempted
-  identification or linkage to identifiable data is prohibited.
-- **Not shareable at all** — `private_audit/statistical_row_trace.csv.gz` and
-  `results/variant_annotation_private.csv` carry the historical severity label
-  for each variant and inherit the CDC restrictions. Both are regenerated by the
-  scripts and are excluded by `.gitignore`.
+- **Restricted inputs** must come from their providers under the providers' own
+  terms: the CDC CHAMP and CHBMP 2022 workbooks and the EAHAD/LOVD feeds. CDC
+  files are for statistical analysis only; attempts to identify individuals or
+  to link the files to identifiable data are prohibited.
+- **Two outputs cannot be shared at all.**
+  `private_audit/statistical_row_trace.csv.gz` and
+  `results/variant_annotation_private.csv` hold the historical severity label
+  of each variant and so fall under the CDC terms. The scripts regenerate both,
+  and `.gitignore` keeps them out of the repository.
 
-Every value reported in the manuscript can be checked against the aggregate
-tables committed here and against the code that produced it. Re-running the full
-pipeline additionally requires the restricted sources.
+Every value in the manuscript can be checked against the aggregate tables here
+and the code that produced them. Rerunning the full pipeline also needs the
+restricted sources.
 
 No identifiable patient-level records were accessed or linked, and no new
-clinical data were collected. The analysis is a secondary analysis of publicly
-released variant-level statistical resources and published experimental
-measurements.
+clinical data were collected. This is a secondary analysis of publicly released
+variant-level statistical resources and published experimental measurements.
 
 ## Reference numbering
 
-References were renumbered to Vancouver first-appearance order for submission.
-`review2026/results/reference_crosswalk_v1.2.csv` maps every submitted number to
-its number in the v1.2 overlay and to the v1.1 reference audit, and flags the
-seven methodological references added in v1.2 that post-date that audit.
+The submitted manuscript numbers its references in order of first appearance.
+Earlier versions of this analysis used a different numbering.
+`review2026/results/reference_crosswalk_v1.2.csv` maps each submitted number to
+the number it had in versions 1.1 and 1.2, and marks the seven methods
+references that were added after the version 1.1 reference check.
 
-## Licence and reuse
+## Licence, citation and status
 
-Code is released under the MIT Licence (`LICENSE`). The aggregate result tables,
-figures and text in this repository are released under CC BY 4.0. Neither
-licence extends to the third-party inputs listed above, which remain under their
-own terms. See `CITATION.cff` for how to cite this software record.
+Code is released under the MIT Licence ([`LICENSE`](LICENSE)). The aggregate
+result tables, figures and text are released under CC BY 4.0. Neither licence
+covers the third-party inputs listed above, which stay under their own terms.
+[`CITATION.cff`](CITATION.cff) gives the citation record.
+
+The manuscript is under double-blind peer review, so author names and
+affiliation are withheld from this repository. They, and a DOI for the archived
+release, will be added before publication. [`CHANGELOG.md`](CHANGELOG.md) lists
+what changed in each version.

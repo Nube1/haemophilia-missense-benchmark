@@ -9,5 +9,5 @@ are given in UTC, and the commit date is given in UTC. Its commit hash
 therefore differs from the upstream hash above. Every other file in the patch
 is byte-identical to the v1.1.0 files.
 
-During review this public repository carries one commit and no version tags.
-The earlier history named the authors and can be restored after review.
+During review this public repository carries none of the earlier commits and no
+version tags. That history named the authors and can be restored after review.

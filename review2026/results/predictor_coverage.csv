@@ -1,0 +1,17 @@
+gene,endpoint,score,eligible,missing,complete,discordant_REVEL
+F8,severe_vs_moderate,AlphaMissense,862,0,855,0
+F8,severe_vs_moderate,REVEL,862,7,855,7
+F8,severe_vs_moderate,BLOSUM_damage,862,0,855,0
+F8,severe_vs_moderate,pLDDT,862,0,855,0
+F8,severe_vs_other,AlphaMissense,1491,0,1481,0
+F8,severe_vs_other,REVEL,1491,10,1481,10
+F8,severe_vs_other,BLOSUM_damage,1491,0,1481,0
+F8,severe_vs_other,pLDDT,1491,0,1481,0
+F9,severe_vs_moderate,AlphaMissense,394,0,386,0
+F9,severe_vs_moderate,REVEL,394,8,386,8
+F9,severe_vs_moderate,BLOSUM_damage,394,0,386,0
+F9,severe_vs_moderate,pLDDT,394,0,386,0
+F9,severe_vs_other,AlphaMissense,538,0,530,0
+F9,severe_vs_other,REVEL,538,8,530,8
+F9,severe_vs_other,BLOSUM_damage,538,0,530,0
+F9,severe_vs_other,pLDDT,538,0,530,0

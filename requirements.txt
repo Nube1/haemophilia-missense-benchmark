@@ -1,0 +1,14 @@
+# Python dependencies for review2026/
+# Pin these to the exact versions used for the archived run before minting the DOI:
+#   pip freeze > requirements.lock.txt
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+openpyxl          # audit_rows.py only: reads the CHAMP/CHBMP .xlsx workbooks
+
+# Not installable from PyPI. Install separately, e.g.:
+#   conda install -c conda-forge pymol-open-source
+# Required by structural_features.py and haemophilia_pymol_session.py
+# pymol-open-source

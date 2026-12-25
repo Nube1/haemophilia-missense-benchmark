@@ -1,0 +1,3 @@
+gene,source_rows,nonmissense_rows,missense,noncanonical,canonical,protein_discordance,matched_rows,collapsed_rows,unique,missing_flags,multiple_flags,single,mild_only,primary_before,primary_complete,broad_complete
+F8,4050,2247,1803,3,1800,6,1794,46,1748,188,69,1491,629,862,855,1481
+F9,1399,644,755,4,751,14,737,35,702,134,30,538,144,394,386,530

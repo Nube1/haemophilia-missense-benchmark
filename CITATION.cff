@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these result tables, please cite both the software record and the article."
+title: "Missense-effect scores and historical factor-activity categories in haemophilia A and B: analysis code and aggregate results"
+abstract: >-
+  Analysis code, aggregate result tables and figures for an exploratory
+  retrospective benchmark of computational missense-effect scores against
+  historical factor-activity categories in F8 and F9, including a structural
+  and physicochemical feature benchmark computed from AlphaFold reference
+  models.
+type: software
+authors:
+  - name: "Anonymous authors (withheld for double-blind peer review)"   # replace with named authors after review
+version: 1.2.0
+date-released: "2026-12-25"
+license: MIT
+keywords:
+  - haemophilia A
+  - haemophilia B
+  - missense variants
+  - factor VIII
+  - factor IX
+  - AlphaMissense
+  - variant effect prediction
+# repository-code: add after review
+# doi: "10.5281/zenodo.XXXXXXX"                                                # add when archived

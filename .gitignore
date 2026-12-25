@@ -1,0 +1,31 @@
+# Restricted / regenerated data — never commit
+review2026/private_audit/
+review2026/results/variant_annotation_private.csv
+data/upstream/
+data/structures/
+data/uniprot/
+*.csv.gz
+*.xlsx
+*.gb
+*.cif
+*.pdb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipython/
+.ipynb_checkpoints/
+
+# PyMOL
+*.pse
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+manuscript/

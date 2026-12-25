@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.py   text diff=python
+*.md   text
+*.csv  text
+*.tsv  text
+*.txt  text
+*.patch text eol=lf
+*.png  binary
+*.pdf  binary
+*.docx binary

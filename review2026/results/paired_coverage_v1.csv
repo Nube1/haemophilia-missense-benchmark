@@ -1,0 +1,17 @@
+group,n_all,positive,negative,n_paired,paired_positive,paired_negative
+CDC_F8_all,1491,525,966,1481,521,960
+CDC_F8_severe_vs_moderate,862,525,337,855,521,334
+CDC_F9_all,538,258,280,530,250,280
+CDC_F9_severe_vs_moderate,394,258,136,386,250,136
+ClinGen_F8_all,66,48,18,66,48,18
+ClinGen_F8_no_PP3_BP4,10,1,9,10,1,9
+ClinGen_F8_no_PP3_BP4_or_overlap,2,0,2,2,0,2
+ClinGen_F9_all,45,36,9,45,36,9
+ClinGen_F9_no_PP3_BP4,9,3,6,9,3,6
+ClinGen_F9_no_PP3_BP4_or_overlap,1,0,1,1,0,1
+ClinGen_VWF_all,74,52,22,74,52,22
+ClinGen_VWF_no_PP3_BP4,16,7,9,16,7,9
+ClinGen_VWF_no_PP3_BP4_or_overlap,3,1,2,3,1,2
+LOVD_F8_all,1242,1223,19,1236,1217,19
+LOVD_F9_all,596,596,0,586,586,0
+LOVD_VWF_all,315,264,51,315,264,51

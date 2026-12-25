@@ -1,0 +1,7 @@
+file,url,sha256,bytes
+all_summary.raw,https://erepo.clinicalgenome.org/evrepo/api/summary/classifications/download?type=csv,338e86eb407a2efd7535665f4739593869eecce590d7f54a2b15cc4dd6f55917,34705474
+CHAMP.xlsx,https://www.cdc.gov/hemophilia/media/files/CHAMP-Variant-List-2022.xlsx,70c14c9045929dbe7d93b53906a93ebe9d2ee27dbd4b463b35ba5cb1df5a8f72,2054247
+CHBMP.xlsx,https://www.cdc.gov/hemophilia/media/files/CHBMP-Variant-List-2022.xlsx,167bbaf4d031486b199dff1772da7eee4db5a34df9896ac7fbdbd12fac2c8ee1,740313
+F8_v4.gb,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NM_000132.4&rettype=gb&retmode=text,5fad01b49a19bf2bd8724462c10699fbfc1308aef77244352c46f9fcdd7d3706,46109
+F9_v4.gb,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NM_000133.4&rettype=gb&retmode=text,21542f10e2ddda13ac5d426703985af11293bcc1f209f94a0b428148b910553f,25623
+topmed_analyses_titles.raw,https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/GetListOfAllObjects.cgi?study_id=phs001974.v10.p1&object_type=analysis,c072a7f7c585ceeb205ff92ce7e017ee2e156f6166ede1166750830ca0469fde,1242543

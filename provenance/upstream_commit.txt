@@ -1,0 +1,13 @@
+Upstream v1.1.0 commit in the private analysis repository:
+f4ea3ee5ec163a72074bf5ee4fde09db3655fa89
+
+haemophilia-v1.1.0.patch is a format-patch of that commit, regenerated for
+double-blind peer review. It differs from the upstream commit in three ways:
+the author names are removed from review2026/README.md and
+review2026/manuscript.md, the creation timestamps inside the three figure PDFs
+are given in UTC, and the commit date is given in UTC. Its commit hash
+therefore differs from the upstream hash above. Every other file in the patch
+is byte-identical to the v1.1.0 files.
+
+During review this public repository carries one commit and no version tags.
+The earlier history named the authors and can be restored after review.

@@ -1,0 +1,10 @@
+protein_variant,damage_rank,reported_activity_group,pos,plddt,am_pathogenicity,am_class,secretion_score
+Q57E,0,mild-range,57,80.0,0.0881,LBen,0.8310513537157281
+V92A,0,mild-range,92,89.88,0.1337,LBen,1.0707716582595683
+A250V,0,mild-range,250,58.69,0.1541,LBen,0.96605776082167
+N283D,0,mild-range,283,91.69,0.0712,LBen,1.0759626586701123
+Y391C,0,mild-range,391,94.5,0.1588,LBen,1.3076829306739532
+D322Y,1,moderate-range,322,97.38,0.2736,LBen,0.2034474573521796
+P177L,2,undetectable,177,95.62,0.4537,Amb,0.1030488720717517
+Y305N,2,undetectable,305,96.0,0.7776,LPath,0.4263445846128695
+G349E,2,undetectable,349,75.5,0.2204,LBen,0.963804059863485

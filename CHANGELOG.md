@@ -12,6 +12,8 @@
   `results/paired_difference_draw_count_check.csv` (200 repeats of the
   2,500-draw bootstrap). `results/paired_auc_differences_v1.csv` keeps the
   2,500-draw values as first computed.
+- `check_revision.py` now also checks the paired-difference tables, and a
+  GitHub Actions workflow (`.github/workflows/check.yml`) runs it on every push.
 - Manuscript title changed to "Predicted pathogenicity and clinical severity in haemophilia A and B: a benchmark of missense-effect scores". Earlier files in this
   repository, including `review2026/manuscript.md`, keep the earlier title,
   "Missense-effect scores and historical factor-activity categories in haemophilia A and B: an exploratory benchmark".

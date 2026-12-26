@@ -40,3 +40,21 @@ for g in ('F8','F9'):
     assert abs(float(m.permuted_label_CV[(g,'combined')].split(' ')[0])-.5)<.05
 assert (P/'figures'/'Figure_5_Structure_vs_scores.png').exists()
 print('Structural benchmark checks passed: published AUROCs reproduced, within-position negative controls at 0.500, cross-validated models below apparent fit, permuted labels at chance.')
+
+# --- v1.3 paired differences re-estimated with 20,000 draws in ten runs (supplement S8) ---
+s=pd.read_csv(R/'paired_difference_stability.csv')
+assert len(s)==66 and set(s.draws)=={20000,200000}
+pooled=s[s.run=='pooled'].set_index(['gene','comparator'])
+# pooled intervals as printed in Table 1, panel A
+for key,d,lo,hi in [(('F8','REVEL'),.038,-.002,.078),(('F8','BLOSUM_damage'),.071,.025,.115),(('F8','pLDDT'),.041,-.008,.089),
+                    (('F9','REVEL'),.034,-.020,.089),(('F9','BLOSUM_damage'),.044,-.025,.114),(('F9','pLDDT'),.074,.001,.147)]:
+    r=pooled.loc[key]
+    assert np.isclose(r.delta_AUC,d,atol=5e-4) and np.isclose(r.lcl,lo,atol=5e-4) and np.isclose(r.ucl,hi,atol=5e-4),(key,r.delta_AUC,r.lcl,r.ucl)
+# the F8 and F9 intervals for REVEL include zero in every one of the ten runs
+for g in ('F8','F9'):
+    runs=s[(s.gene==g)&(s.comparator=='REVEL')&(s.run!='pooled')]
+    assert len(runs)==10 and (runs.lcl<0).all() and (runs.ucl>0).all(),g
+c=pd.read_csv(R/'paired_difference_draw_count_check.csv').iloc[0]
+# at 2,500 draws the F8 lower limit is negative on average and positive only in a minority of runs
+assert c.draws==2500 and c.runs==200 and c.lcl_mean<0 and c.share_of_runs_with_lcl_above_zero<.5
+print('Paired-difference checks passed: pooled intervals match Table 1, the REVEL intervals include zero in all ten runs.')

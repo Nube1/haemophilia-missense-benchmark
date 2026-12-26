@@ -1,5 +1,5 @@
 # Python dependencies for review2026/
-# Pin these to the exact versions used for the archived run before minting the DOI:
+# To pin these to the exact versions of a run:
 #   pip freeze > requirements.lock.txt
 numpy
 pandas

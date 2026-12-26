@@ -1,5 +1,7 @@
 # Predicted pathogenicity and clinical severity in haemophilia A and B: a benchmark of missense-effect scores
 
+[![Check published numbers](https://github.com/Nube1/haemophilia-missense-benchmark/actions/workflows/check.yml/badge.svg)](https://github.com/Nube1/haemophilia-missense-benchmark/actions/workflows/check.yml)
+
 Code, result tables and figures for a retrospective benchmark that asks one
 question: do computational missense-effect scores rank historically severe
 *F8* and *F9* substitutions above moderate ones?
@@ -99,7 +101,12 @@ The script confirms the eligibility counts, the severe-versus-moderate AUROCs
 in Table 1, the within-position values, that the within-position negative
 control (pLDDT) equals 0.500 exactly, that no cross-validated value exceeds its
 in-sample fit, and that models trained on shuffled labels return to chance. It
-prints two lines that say the checks passed.
+also confirms the paired differences in Table 1 against the 200,000-draw rerun
+and that the REVEL intervals include zero in all ten runs. It prints three
+lines that say the checks passed.
+
+GitHub runs the same script on every push. The badge at the top of this page
+shows whether the last run passed.
 
 ## Run the full analysis
 

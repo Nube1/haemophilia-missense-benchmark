@@ -1,4 +1,4 @@
-# Missense-effect scores and historical factor-activity categories in haemophilia A and B
+# Predicted pathogenicity and clinical severity in haemophilia A and B: a benchmark of missense-effect scores
 
 Code, result tables and figures for a retrospective benchmark that asks one
 question: do computational missense-effect scores rank historically severe

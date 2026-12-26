@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these result tables, please cite both the software record and the article."
-title: "Missense-effect scores and historical factor-activity categories in haemophilia A and B: analysis code and aggregate results"
+title: "Predicted pathogenicity and clinical severity in haemophilia A and B: analysis code and aggregate results"
 abstract: >-
   Analysis code, aggregate result tables and figures for an exploratory
   retrospective benchmark of computational missense-effect scores against

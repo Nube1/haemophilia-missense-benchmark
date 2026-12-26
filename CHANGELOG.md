@@ -12,8 +12,9 @@
   `results/paired_difference_draw_count_check.csv` (200 repeats of the
   2,500-draw bootstrap). `results/paired_auc_differences_v1.csv` keeps the
   2,500-draw values as first computed.
-- Reference 38 was dropped from the submitted manuscript; `references.txt`
-  now lists 37 references.
+- The earlier reference 38 was dropped from the submitted manuscript.
+  Reference 38 is now the data citation for this repository; `references.txt`
+  lists the 38 references as submitted.
 
 ## v1.2.0 — 23 December 2026
 

@@ -36,6 +36,14 @@ Public downloads. Passed as command-line arguments, so any location works.
 | `P00451.txt` | UniProtKB flat file, https://rest.uniprot.org/uniprotkb/P00451.txt (CC BY 4.0) |
 | `P00740.txt` | UniProtKB flat file, https://rest.uniprot.org/uniprotkb/P00740.txt (CC BY 4.0) |
 
+`model_vs_crystal.py` reads the two model files above and four crystal
+structures, as `.pdb` or `.cif`. It needs nothing else.
+
+| File | Source |
+|---|---|
+| `2R7E.pdb`, `3CDZ.pdb` | B-domain-deleted factor VIII, https://files.rcsb.org/download/2R7E.pdb and `3CDZ.pdb` (CC0 1.0) |
+| `1RFN.pdb`, `3LC3.pdb` | factor IXa, https://files.rcsb.org/download/1RFN.pdb and `3LC3.pdb` (CC0 1.0) |
+
 ## 3. Restricted sources (`audit_rows.py` only)
 
 Obtain directly from the providers, under their own data-use conditions. These

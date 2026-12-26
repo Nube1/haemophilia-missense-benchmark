@@ -7,6 +7,7 @@ scipy
 scikit-learn
 matplotlib
 openpyxl          # audit_rows.py only: reads the CHAMP/CHBMP .xlsx workbooks
+biopython         # model_vs_crystal.py only
 
 # Not installable from PyPI. Install separately, e.g.:
 #   conda install -c conda-forge pymol-open-source

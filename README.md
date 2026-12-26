@@ -83,6 +83,36 @@ features gives a cross-validated AUROC of 0.600 (0.563 to 0.638) in *F8* and
 alone. Structure taken from the reference models does not
 consistently improve discrimination.
 
+## Can burial from the reference model be trusted?
+
+<p align="center">
+  <img src="review2026/figures/Figure_S3_Model_vs_crystal.png" width="640"
+       alt="Two panels, factor VIII and factor IX. Spearman correlation between burial or packing density computed from the AlphaFold model and from a crystal structure, in four bands of pLDDT, with 95% ranges. In factor VIII the correlation is near zero below pLDDT 50 and reaches the level at which two crystal structures agree with each other at pLDDT 90 and above. In factor IX it is above 0.9 in every band that has enough residues.">
+</p>
+
+Burial and packing density in the structural benchmark come from the whole
+AlphaFold model, including regions that the model predicts with low confidence.
+Version 1.4.0 adds a check of those two features against crystal structures
+(`model_vs_crystal.py`). The check uses no variant and no severity label.
+
+- **Where the model is confident, the features are sound.** At residues with
+  pLDDT of 70 or more, burial in the model agrees with the crystal structure
+  about as well as two crystal structures agree with each other: Spearman 0.83
+  against 0.82 in factor VIII, and 0.95 against 0.96 in factor IX.
+- **Below pLDDT 50 they carry no structural information.** The 79 such factor
+  VIII residues that a crystal resolves show no agreement (0.00, range −0.25 to
+  0.31). The model places almost every residue in this band at the surface.
+- **In factor VIII this band is large.** It holds 1,082 of the 2,351 residues,
+  most of them in the B domain, which no crystal structure contains. Across the
+  whole model, burial and packing density therefore rise with pLDDT (Spearman
+  0.80 and 0.85), and each partly restates where the model is confident.
+
+The structural benchmark above has not been rerun on confident residues only.
+That needs the per-variant data, and it is the reason to read the factor VIII
+burial result with the confidence profile in mind. This check was added after
+version 1.3.0, which the submitted manuscript cites, and it changes no
+published number.
+
 ## Check the numbers without the restricted data
 
 A reader who does not hold the source workbooks can still confirm every
@@ -102,8 +132,9 @@ in Table 1, the within-position values, that the within-position negative
 control (pLDDT) equals 0.500 exactly, that no cross-validated value exceeds its
 in-sample fit, and that models trained on shuffled labels return to chance. It
 also confirms the paired differences in Table 1 against the 200,000-draw rerun
-and that the REVEL intervals include zero in all ten runs. It prints three
-lines that say the checks passed.
+and that the REVEL intervals include zero in all ten runs, and the tables
+behind the model-against-crystal check. It prints four lines that say the
+checks passed.
 
 GitHub runs the same script on every push. The badge at the top of this page
 shows whether the last run passed.
@@ -128,6 +159,11 @@ python review2026/check_revision.py
 
 # 4. stability of the paired differences on the primary endpoint (ten runs of 20,000 draws)
 python review2026/bootstrap_stability.py <matched_benchmark_variants.csv>
+
+# 5. burial and packing from the reference models against crystal structures (public inputs only)
+pip install biopython
+python review2026/model_vs_crystal.py \
+    <AF-P00451-F1.cif> <AF-P00740-F1.cif> <2R7E.pdb> <3CDZ.pdb> <1RFN.pdb> <3LC3.pdb>
 ```
 
 Random seeds are fixed in the scripts (`20261222`; `20261226` to `20261235` for step 4). Step 2 takes a few minutes;
@@ -159,9 +195,10 @@ review2026/
   haemophilia_pymol_session.py PyMOL session behind Figure 4 and supplementary Figure S2
   audit_rows.py                traces each analysed row to its source row (needs restricted inputs)
   bootstrap_stability.py       reruns the paired differences with 20,000 draws in ten runs (supplement S8)
+  model_vs_crystal.py          checks burial and packing from the reference models against crystal structures
   check_revision.py            confirms every published number from the result tables
   results/                     aggregate tables behind every reported number (no per-variant labels)
-  figures/                     Figures 1-3 as vector PDF and 250 dpi PNG; Figures 4, 5 and S2 as 300 dpi PNG
+  figures/                     Figures 1-3 as vector PDF and 250 dpi PNG; Figures 4, 5, S2 and S3 as 300 dpi PNG
   manuscript.md                manuscript text at revision 1.1, kept as a record
   references.txt               reference list, numbered as submitted
 data/README.md                 where every input file must be placed

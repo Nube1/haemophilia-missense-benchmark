@@ -58,3 +58,24 @@ c=pd.read_csv(R/'paired_difference_draw_count_check.csv').iloc[0]
 # at 2,500 draws the F8 lower limit is negative on average and positive only in a minority of runs
 assert c.draws==2500 and c.runs==200 and c.lcl_mean<0 and c.share_of_runs_with_lcl_above_zero<.5
 print('Paired-difference checks passed: pooled intervals match Table 1, the REVEL intervals include zero in all ten runs.')
+
+# --- v1.4 burial and packing from the reference models against crystal structures ---
+t=pd.read_csv(R/'model_vs_crystal_burial.csv').set_index(['gene','comparison','residue_set'])
+d=pd.read_csv(R/'model_burial_by_confidence.csv').set_index(['gene','pLDDT_band'])
+assert len(t)==17 and len(d)==12
+assert d.residues[('F8','all residues')]==2351 and d.residues[('F9','all residues')]==461
+for g in ('F8','F9'):
+    assert d.loc[g].residues[['below 50','50 to 70','70 to 90','90 and above']].sum()==d.residues[(g,'all residues')]
+# values quoted in the README
+for key,col,want in [(('F8','model vs 2R7E','pLDDT 70 and above'),'spearman_rsa',.831),(('F8','2R7E vs 3CDZ','all observed in both'),'spearman_rsa',.817),
+                     (('F9','model vs 1RFN','pLDDT 70 and above'),'spearman_rsa',.952),(('F9','1RFN vs 3LC3','all observed in both'),'spearman_rsa',.963),
+                     (('F8','model vs 2R7E','pLDDT below 50'),'spearman_rsa',.003)]:
+    assert np.isclose(t.loc[key,col],want,atol=5e-4),(key,t.loc[key,col],want)
+assert d.residues[('F8','below 50')]==1082 and d.share_buried[('F8','below 50')]<.01
+assert d.in_either_crystal[('F8','70 and above')]==d.residues[('F8','70 and above')]==1183
+assert np.isclose(d.spearman_pLDDT_burial[('F8','all residues')],.796,atol=5e-4) and np.isclose(d.spearman_pLDDT_packing[('F8','all residues')],.848,atol=5e-4)
+# every point estimate lies inside its own interval, and the below-50 interval for F8 includes zero
+assert ((t.rsa_lo<=t.spearman_rsa)&(t.spearman_rsa<=t.rsa_hi)&(t.packing_lo<=t.spearman_packing)&(t.spearman_packing<=t.packing_hi)).all()
+low=t.loc[('F8','model vs 2R7E','pLDDT below 50')]; assert low.rsa_lo<0<low.rsa_hi
+assert (P/'figures'/'Figure_S3_Model_vs_crystal.png').exists()
+print('Model-against-crystal checks passed: band counts add up, quoted correlations match, agreement below pLDDT 50 is indistinguishable from zero.')

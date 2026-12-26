@@ -1,0 +1,18 @@
+gene,comparison,residue_set,residues,spearman_rsa,rsa_lo,rsa_hi,same_burial_class,median_abs_rsa_difference,spearman_packing,packing_lo,packing_hi
+F8,model vs 2R7E,all observed,1336,0.842,0.805,0.874,0.858,0.056,0.876,0.846,0.9
+F8,model vs 2R7E,pLDDT below 50,79,0.003,-0.25,0.307,0.962,0.165,0.045,-0.264,0.414
+F8,model vs 2R7E,pLDDT 50 to 70,75,0.296,0.107,0.547,0.76,0.19,0.241,0.023,0.463
+F8,model vs 2R7E,pLDDT 70 to 90,463,0.709,0.617,0.788,0.78,0.077,0.753,0.675,0.819
+F8,model vs 2R7E,pLDDT 90 and above,719,0.793,0.733,0.843,0.907,0.039,0.85,0.795,0.889
+F8,model vs 2R7E,pLDDT 70 and above,1182,0.831,0.786,0.865,0.857,0.049,0.861,0.822,0.891
+F8,model vs 3CDZ,all observed,1260,0.857,0.825,0.883,0.872,0.045,0.892,0.868,0.911
+F8,model vs 3CDZ,pLDDT 70 and above,1180,0.851,0.818,0.88,0.877,0.041,0.883,0.856,0.908
+F8,2R7E vs 3CDZ,all observed in both,1259,0.817,0.775,0.851,0.853,0.056,0.858,0.823,0.888
+F9,model vs 1RFN,all observed,291,0.952,0.93,0.966,0.918,0.026,0.964,0.948,0.974
+F9,model vs 1RFN,pLDDT 50 to 70,26,0.917,0.876,0.953,0.923,0.04,0.916,0.69,0.989
+F9,model vs 1RFN,pLDDT 70 to 90,76,0.913,0.846,0.943,0.882,0.057,0.916,0.836,0.956
+F9,model vs 1RFN,pLDDT 90 and above,185,0.955,0.908,0.971,0.93,0.021,0.976,0.958,0.982
+F9,model vs 1RFN,pLDDT 70 and above,261,0.952,0.924,0.967,0.916,0.024,0.966,0.948,0.975
+F9,model vs 3LC3,all observed,291,0.944,0.922,0.956,0.918,0.025,0.964,0.944,0.976
+F9,model vs 3LC3,pLDDT 70 and above,261,0.946,0.923,0.957,0.916,0.021,0.965,0.943,0.975
+F9,1RFN vs 3LC3,all observed in both,291,0.963,0.939,0.973,0.959,0.021,0.977,0.965,0.983

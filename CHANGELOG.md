@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.4.0 — 26 December 2026
+
+- New check of burial and packing density, the two residue-level features with
+  the highest *F8* AUROC in the structural benchmark, against crystal
+  structures of factor VIII (2R7E, 3CDZ) and factor IXa (1RFN, 3LC3), by band
+  of model confidence (`model_vs_crystal.py`). It uses no variant and no
+  severity label; every input is public.
+- At pLDDT of 70 or more, burial in the model agrees with the crystal as well as
+  two crystals agree with each other (Spearman 0.83 against 0.82 in *F8*, 0.95
+  against 0.96 in *F9*). Below pLDDT 50 there is no agreement in *F8* (0.00,
+  range −0.25 to 0.31, 79 residues), and the model places almost every such
+  residue at the surface. That band holds 1,082 of the 2,351 factor VIII
+  residues, so across the whole model burial and packing density rise with
+  pLDDT (Spearman 0.80 and 0.85).
+- New tables: `results/model_vs_crystal_burial.csv` and
+  `results/model_burial_by_confidence.csv`. New figure:
+  `figures/Figure_S3_Model_vs_crystal.png`.
+- `check_revision.py` checks the new tables. `requirements.txt` adds Biopython,
+  which only `model_vs_crystal.py` needs.
+- No published number changes. The submitted manuscript cites version 1.3.0 and
+  its supplement does not contain this check. The structural benchmark has not
+  been rerun on confident residues only.
+
 ## v1.3.0 — 26 December 2026
 
 - Paired AUROC differences on the primary endpoint re-estimated with ten

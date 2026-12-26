@@ -1,0 +1,13 @@
+gene,residue_set,feature_set,n_features,n_severe,n_moderate,residues,CV_AUROC,lo,hi,in_sample
+F8,all substitutions,published 4 scores,4,521,334,515,0.572,0.533,0.612,0.589
+F8,all substitutions,combined,17,521,334,515,0.6,0.563,0.638,0.652
+F8,pLDDT 70 and above,published 4 scores,4,489,309,470,0.587,0.547,0.626,0.612
+F8,pLDDT 70 and above,combined,17,489,309,470,0.621,0.582,0.657,0.666
+F8,observed in a crystal structure,published 4 scores,4,501,324,488,0.592,0.553,0.634,0.61
+F8,observed in a crystal structure,combined,17,501,324,488,0.621,0.586,0.66,0.664
+F9,all substitutions,published 4 scores,4,250,136,192,0.59,0.534,0.646,0.629
+F9,all substitutions,combined,17,250,136,192,0.544,0.486,0.605,0.665
+F9,pLDDT 70 and above,published 4 scores,4,212,111,160,0.599,0.538,0.66,0.637
+F9,pLDDT 70 and above,combined,17,212,111,160,0.558,0.496,0.624,0.679
+F9,observed in a crystal structure,published 4 scores,4,174,105,138,0.602,0.541,0.665,0.647
+F9,observed in a crystal structure,combined,17,174,105,138,0.572,0.508,0.641,0.681

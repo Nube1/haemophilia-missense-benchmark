@@ -1,0 +1,13 @@
+gene,pLDDT_band,severe,moderate,residues,observed_in_crystal
+F8,below 50,22,15,32,9
+F8,50 to 70,10,10,13,18
+F8,70 to 90,95,80,112,175
+F8,90 and above,394,229,358,623
+F8,70 and above,489,309,470,798
+F8,all,521,334,515,825
+F9,below 50,6,3,4,2
+F9,50 to 70,32,22,28,27
+F9,70 to 90,59,29,40,58
+F9,90 and above,153,82,120,192
+F9,70 and above,212,111,160,250
+F9,all,250,136,192,279

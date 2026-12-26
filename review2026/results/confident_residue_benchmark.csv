@@ -1,0 +1,145 @@
+gene,residue_set,feature,n_severe,n_moderate,residues,AUROC,lo,hi
+F8,all substitutions,AM,521,334,515,0.594,0.556,0.635
+F8,all substitutions,REVEL,521,334,515,0.556,0.519,0.597
+F8,all substitutions,BLOSUM_damage,521,334,515,0.524,0.485,0.562
+F8,all substitutions,plddt,521,334,515,0.554,0.513,0.594
+F8,all substitutions,rsa,521,334,515,0.608,0.57,0.646
+F8,all substitutions,packing,521,334,515,0.6,0.56,0.637
+F8,all substitutions,dist_site,521,334,515,0.494,0.453,0.537
+F8,all substitutions,in_disulfide,521,334,515,0.502,0.486,0.521
+F8,all substitutions,ss_structured,521,334,515,0.523,0.488,0.559
+F8,all substitutions,abs_d_vol,521,334,515,0.531,0.49,0.572
+F8,all substitutions,abs_d_hydro,521,334,515,0.518,0.477,0.556
+F8,all substitutions,abs_d_charge,521,334,515,0.52,0.486,0.556
+F8,all substitutions,pro_introduced,521,334,515,0.528,0.508,0.549
+F8,all substitutions,gly_lost,521,334,515,0.526,0.506,0.547
+F8,all substitutions,cys_change,521,334,515,0.488,0.463,0.512
+F8,all substitutions,buried_charge,521,334,515,0.54,0.506,0.577
+F8,all substitutions,buried_vol_inc,521,334,515,0.521,0.486,0.558
+F8,pLDDT 70 and above,AM,489,309,470,0.608,0.568,0.648
+F8,pLDDT 70 and above,REVEL,489,309,470,0.557,0.519,0.596
+F8,pLDDT 70 and above,BLOSUM_damage,489,309,470,0.537,0.496,0.576
+F8,pLDDT 70 and above,plddt,489,309,470,0.554,0.512,0.595
+F8,pLDDT 70 and above,rsa,489,309,470,0.615,0.576,0.656
+F8,pLDDT 70 and above,packing,489,309,470,0.606,0.565,0.646
+F8,pLDDT 70 and above,dist_site,489,309,470,0.51,0.464,0.553
+F8,pLDDT 70 and above,in_disulfide,489,309,470,0.502,0.483,0.521
+F8,pLDDT 70 and above,ss_structured,489,309,470,0.516,0.48,0.554
+F8,pLDDT 70 and above,abs_d_vol,489,309,470,0.536,0.494,0.576
+F8,pLDDT 70 and above,abs_d_hydro,489,309,470,0.529,0.489,0.571
+F8,pLDDT 70 and above,abs_d_charge,489,309,470,0.529,0.492,0.566
+F8,pLDDT 70 and above,pro_introduced,489,309,470,0.529,0.507,0.551
+F8,pLDDT 70 and above,gly_lost,489,309,470,0.532,0.512,0.553
+F8,pLDDT 70 and above,cys_change,489,309,470,0.489,0.463,0.515
+F8,pLDDT 70 and above,buried_charge,489,309,470,0.547,0.51,0.585
+F8,pLDDT 70 and above,buried_vol_inc,489,309,470,0.528,0.491,0.567
+F8,pLDDT below 70,AM,32,25,45,0.381,0.241,0.524
+F8,pLDDT below 70,REVEL,32,25,45,0.474,0.325,0.63
+F8,pLDDT below 70,BLOSUM_damage,32,25,45,0.365,0.219,0.522
+F8,pLDDT below 70,plddt,32,25,45,0.403,0.262,0.556
+F8,pLDDT below 70,rsa,32,25,45,0.516,0.351,0.68
+F8,pLDDT below 70,packing,32,25,45,0.521,0.393,0.649
+F8,pLDDT below 70,dist_site,32,25,45,0.332,0.203,0.467
+F8,pLDDT below 70,in_disulfide,32,25,45,0.5,0.5,0.5
+F8,pLDDT below 70,ss_structured,32,25,45,0.562,0.5,0.64
+F8,pLDDT below 70,abs_d_vol,32,25,45,0.459,0.309,0.606
+F8,pLDDT below 70,abs_d_hydro,32,25,45,0.382,0.243,0.525
+F8,pLDDT below 70,abs_d_charge,32,25,45,0.422,0.282,0.558
+F8,pLDDT below 70,pro_introduced,32,25,45,0.511,0.45,0.567
+F8,pLDDT below 70,gly_lost,32,25,45,0.447,0.354,0.521
+F8,pLDDT below 70,cys_change,32,25,45,0.476,0.407,0.532
+F8,pLDDT below 70,buried_charge,32,25,45,0.422,0.272,0.57
+F8,pLDDT below 70,buried_vol_inc,32,25,45,0.396,0.269,0.53
+F8,observed in a crystal structure,AM,501,324,488,0.604,0.566,0.645
+F8,observed in a crystal structure,REVEL,501,324,488,0.562,0.523,0.601
+F8,observed in a crystal structure,BLOSUM_damage,501,324,488,0.531,0.492,0.572
+F8,observed in a crystal structure,plddt,501,324,488,0.562,0.52,0.603
+F8,observed in a crystal structure,rsa,501,324,488,0.619,0.581,0.658
+F8,observed in a crystal structure,packing,501,324,488,0.611,0.572,0.648
+F8,observed in a crystal structure,dist_site,501,324,488,0.502,0.46,0.547
+F8,observed in a crystal structure,in_disulfide,501,324,488,0.502,0.485,0.52
+F8,observed in a crystal structure,ss_structured,501,324,488,0.523,0.488,0.56
+F8,observed in a crystal structure,abs_d_vol,501,324,488,0.54,0.501,0.581
+F8,observed in a crystal structure,abs_d_hydro,501,324,488,0.521,0.482,0.561
+F8,observed in a crystal structure,abs_d_charge,501,324,488,0.524,0.488,0.558
+F8,observed in a crystal structure,pro_introduced,501,324,488,0.53,0.509,0.551
+F8,observed in a crystal structure,gly_lost,501,324,488,0.528,0.507,0.549
+F8,observed in a crystal structure,cys_change,501,324,488,0.491,0.466,0.515
+F8,observed in a crystal structure,buried_charge,501,324,488,0.545,0.508,0.579
+F8,observed in a crystal structure,buried_vol_inc,501,324,488,0.525,0.488,0.562
+F8,observed in a crystal structure,rsa_crystal,501,324,488,0.598,0.559,0.638
+F8,observed in a crystal structure,packing_crystal,501,324,488,0.609,0.57,0.647
+F8,observed in a crystal structure,rsa_model_same_method,501,324,488,0.614,0.575,0.654
+F8,observed in a crystal structure,packing_model_same_method,501,324,488,0.611,0.572,0.648
+F9,all substitutions,AM,250,136,192,0.621,0.563,0.678
+F9,all substitutions,REVEL,250,136,192,0.586,0.524,0.649
+F9,all substitutions,BLOSUM_damage,250,136,192,0.577,0.523,0.629
+F9,all substitutions,plddt,250,136,192,0.547,0.491,0.606
+F9,all substitutions,rsa,250,136,192,0.531,0.473,0.592
+F9,all substitutions,packing,250,136,192,0.519,0.459,0.578
+F9,all substitutions,dist_site,250,136,192,0.471,0.411,0.533
+F9,all substitutions,in_disulfide,250,136,192,0.573,0.536,0.615
+F9,all substitutions,ss_structured,250,136,192,0.475,0.425,0.526
+F9,all substitutions,abs_d_vol,250,136,192,0.547,0.49,0.604
+F9,all substitutions,abs_d_hydro,250,136,192,0.522,0.463,0.583
+F9,all substitutions,abs_d_charge,250,136,192,0.519,0.465,0.576
+F9,all substitutions,pro_introduced,250,136,192,0.499,0.473,0.522
+F9,all substitutions,gly_lost,250,136,192,0.479,0.436,0.52
+F9,all substitutions,cys_change,250,136,192,0.564,0.522,0.608
+F9,all substitutions,buried_charge,250,136,192,0.531,0.476,0.586
+F9,all substitutions,buried_vol_inc,250,136,192,0.532,0.475,0.584
+F9,pLDDT 70 and above,AM,212,111,160,0.615,0.549,0.681
+F9,pLDDT 70 and above,REVEL,212,111,160,0.6,0.534,0.668
+F9,pLDDT 70 and above,BLOSUM_damage,212,111,160,0.586,0.528,0.644
+F9,pLDDT 70 and above,plddt,212,111,160,0.542,0.482,0.609
+F9,pLDDT 70 and above,rsa,212,111,160,0.512,0.448,0.575
+F9,pLDDT 70 and above,packing,212,111,160,0.507,0.443,0.577
+F9,pLDDT 70 and above,dist_site,212,111,160,0.476,0.404,0.546
+F9,pLDDT 70 and above,in_disulfide,212,111,160,0.573,0.53,0.619
+F9,pLDDT 70 and above,ss_structured,212,111,160,0.462,0.405,0.519
+F9,pLDDT 70 and above,abs_d_vol,212,111,160,0.539,0.475,0.601
+F9,pLDDT 70 and above,abs_d_hydro,212,111,160,0.532,0.467,0.596
+F9,pLDDT 70 and above,abs_d_charge,212,111,160,0.534,0.477,0.594
+F9,pLDDT 70 and above,pro_introduced,212,111,160,0.499,0.472,0.524
+F9,pLDDT 70 and above,gly_lost,212,111,160,0.472,0.423,0.52
+F9,pLDDT 70 and above,cys_change,212,111,160,0.569,0.525,0.618
+F9,pLDDT 70 and above,buried_charge,212,111,160,0.541,0.484,0.6
+F9,pLDDT 70 and above,buried_vol_inc,212,111,160,0.528,0.465,0.588
+F9,pLDDT below 70,AM,38,25,32,0.623,0.479,0.759
+F9,pLDDT below 70,REVEL,38,25,32,0.516,0.387,0.662
+F9,pLDDT below 70,BLOSUM_damage,38,25,32,0.539,0.42,0.654
+F9,pLDDT below 70,plddt,38,25,32,0.563,0.426,0.733
+F9,pLDDT below 70,rsa,38,25,32,0.589,0.44,0.727
+F9,pLDDT below 70,packing,38,25,32,0.563,0.417,0.703
+F9,pLDDT below 70,dist_site,38,25,32,0.451,0.305,0.593
+F9,pLDDT below 70,in_disulfide,38,25,32,0.566,0.5,0.665
+F9,pLDDT below 70,ss_structured,38,25,32,0.512,0.43,0.606
+F9,pLDDT below 70,abs_d_vol,38,25,32,0.591,0.417,0.75
+F9,pLDDT below 70,abs_d_hydro,38,25,32,0.479,0.347,0.636
+F9,pLDDT below 70,abs_d_charge,38,25,32,0.453,0.312,0.591
+F9,pLDDT below 70,pro_introduced,38,25,32,0.499,0.425,0.565
+F9,pLDDT below 70,gly_lost,38,25,32,0.506,0.418,0.607
+F9,pLDDT below 70,cys_change,38,25,32,0.526,0.432,0.626
+F9,pLDDT below 70,buried_charge,38,25,32,0.477,0.339,0.603
+F9,pLDDT below 70,buried_vol_inc,38,25,32,0.535,0.411,0.67
+F9,observed in a crystal structure,AM,174,105,138,0.623,0.555,0.691
+F9,observed in a crystal structure,REVEL,174,105,138,0.587,0.516,0.658
+F9,observed in a crystal structure,BLOSUM_damage,174,105,138,0.613,0.555,0.672
+F9,observed in a crystal structure,plddt,174,105,138,0.561,0.496,0.63
+F9,observed in a crystal structure,rsa,174,105,138,0.543,0.473,0.613
+F9,observed in a crystal structure,packing,174,105,138,0.538,0.466,0.61
+F9,observed in a crystal structure,dist_site,174,105,138,0.448,0.376,0.524
+F9,observed in a crystal structure,in_disulfide,174,105,138,0.56,0.518,0.606
+F9,observed in a crystal structure,ss_structured,174,105,138,0.468,0.412,0.526
+F9,observed in a crystal structure,abs_d_vol,174,105,138,0.541,0.473,0.605
+F9,observed in a crystal structure,abs_d_hydro,174,105,138,0.566,0.499,0.632
+F9,observed in a crystal structure,abs_d_charge,174,105,138,0.513,0.452,0.575
+F9,observed in a crystal structure,pro_introduced,174,105,138,0.497,0.468,0.523
+F9,observed in a crystal structure,gly_lost,174,105,138,0.482,0.429,0.534
+F9,observed in a crystal structure,cys_change,174,105,138,0.558,0.511,0.606
+F9,observed in a crystal structure,buried_charge,174,105,138,0.524,0.462,0.587
+F9,observed in a crystal structure,buried_vol_inc,174,105,138,0.497,0.436,0.557
+F9,observed in a crystal structure,rsa_crystal,174,105,138,0.535,0.467,0.606
+F9,observed in a crystal structure,packing_crystal,174,105,138,0.539,0.464,0.612
+F9,observed in a crystal structure,rsa_model_same_method,174,105,138,0.545,0.478,0.615
+F9,observed in a crystal structure,packing_model_same_method,174,105,138,0.538,0.466,0.61

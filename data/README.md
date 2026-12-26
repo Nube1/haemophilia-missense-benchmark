@@ -37,7 +37,9 @@ Public downloads. Passed as command-line arguments, so any location works.
 | `P00740.txt` | UniProtKB flat file, https://rest.uniprot.org/uniprotkb/P00740.txt (CC BY 4.0) |
 
 `model_vs_crystal.py` reads the two model files above and four crystal
-structures, as `.pdb` or `.cif`. It needs nothing else.
+structures, as `.pdb` or `.cif`. It needs nothing else. `confident_residues.py`
+reads the same six files and `results/variant_annotation_private.csv`, which
+`structural_features.py` writes and which is not distributed.
 
 | File | Source |
 |---|---|

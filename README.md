@@ -107,11 +107,40 @@ Version 1.4.0 adds a check of those two features against crystal structures
   whole model, burial and packing density therefore rise with pLDDT (Spearman
   0.80 and 0.85), and each partly restates where the model is confident.
 
-The structural benchmark above has not been rerun on confident residues only.
-That needs the per-variant data, and it is the reason to read the factor VIII
-burial result with the confidence profile in mind. This check was added after
-version 1.3.0, which the submitted manuscript cites, and it changes no
-published number.
+## Do the structural results depend on the low-confidence residues?
+
+<p align="center">
+  <img src="review2026/figures/Figure_S4_Confident_residues.png" width="640"
+       alt="Two panels, factor VIII and factor IX. AUROC with 95% intervals for AlphaMissense, REVEL, pLDDT, burial and packing density from the model and from crystal structures, and the combined model, on three sets of substitutions: all, those at residues with pLDDT of 70 or more, and those at residues observed in a crystal structure. Within each feature the three estimates lie close together and their intervals overlap.">
+</p>
+
+Version 1.5.0 repeats the structural benchmark on the substitutions that lie at
+confidently predicted residues, and on those at residues a crystal structure
+resolves (`confident_residues.py`). Few substitutions are lost: 57 of the 855
+in *F8* and 63 of the 386 in *F9* lie at residues with pLDDT below 70.
+
+- **The factor VIII burial result holds.** At pLDDT of 70 or more, burial gives
+  0.615 (0.576 to 0.656) against 0.608 over all substitutions, and
+  AlphaMissense gives 0.608 (0.568 to 0.648). The difference, AlphaMissense
+  minus burial, is −0.007 (−0.056 to 0.041).
+- **Burial from a crystal structure gives the same answer.** At residues that
+  2R7E or 3CDZ resolves, burial computed from the crystal gives 0.598 (0.559 to
+  0.638) and burial from the model 0.619 (0.581 to 0.658).
+- **The combined models do not gain.** The cross-validated seventeen-feature
+  model gives 0.621 (0.582 to 0.657) in *F8* and 0.558 (0.496 to 0.624) in *F9*
+  at pLDDT of 70 or more. AlphaMissense minus the model is −0.012 (−0.046 to
+  0.021) and 0.057 (−0.002 to 0.119).
+
+One comparison moves. Over all substitutions the *F8* difference between
+AlphaMissense and REVEL is 0.038 (−0.002 to 0.078). At pLDDT of 70 or more it
+is 0.051 (0.008 to 0.094), because AlphaMissense does poorly on the 57
+substitutions at low-confidence residues (AUROC 0.381, 0.241 to 0.524). This
+subset was chosen after the primary analysis, so it does not establish a
+difference between the two scores. In *F9* the same difference is 0.015
+(−0.047 to 0.079).
+
+Both checks are reported in supplement S9 of the manuscript. They change no
+number in the primary analysis or in the structural benchmark.
 
 ## Check the numbers without the restricted data
 
@@ -133,8 +162,8 @@ control (pLDDT) equals 0.500 exactly, that no cross-validated value exceeds its
 in-sample fit, and that models trained on shuffled labels return to chance. It
 also confirms the paired differences in Table 1 against the 200,000-draw rerun
 and that the REVEL intervals include zero in all ten runs, and the tables
-behind the model-against-crystal check. It prints four lines that say the
-checks passed.
+behind the model-against-crystal and confident-residue checks. It prints five
+lines that say the checks passed.
 
 GitHub runs the same script on every push. The badge at the top of this page
 shows whether the last run passed.
@@ -163,6 +192,11 @@ python review2026/bootstrap_stability.py <matched_benchmark_variants.csv>
 # 5. burial and packing from the reference models against crystal structures (public inputs only)
 pip install biopython
 python review2026/model_vs_crystal.py \
+    <AF-P00451-F1.cif> <AF-P00740-F1.cif> <2R7E.pdb> <3CDZ.pdb> <1RFN.pdb> <3LC3.pdb>
+
+# 6. structural benchmark on confidently predicted and crystal-observed residues
+#    (reads results/variant_annotation_private.csv, which step 2 writes)
+python review2026/confident_residues.py review2026/results/variant_annotation_private.csv \
     <AF-P00451-F1.cif> <AF-P00740-F1.cif> <2R7E.pdb> <3CDZ.pdb> <1RFN.pdb> <3LC3.pdb>
 ```
 
@@ -196,9 +230,10 @@ review2026/
   audit_rows.py                traces each analysed row to its source row (needs restricted inputs)
   bootstrap_stability.py       reruns the paired differences with 20,000 draws in ten runs (supplement S8)
   model_vs_crystal.py          checks burial and packing from the reference models against crystal structures
+  confident_residues.py        repeats the structural benchmark on confident and crystal-observed residues
   check_revision.py            confirms every published number from the result tables
   results/                     aggregate tables behind every reported number (no per-variant labels)
-  figures/                     Figures 1-3 as vector PDF and 250 dpi PNG; Figures 4, 5, S2 and S3 as 300 dpi PNG
+  figures/                     Figures 1-3 as vector PDF and 250 dpi PNG; Figures 4, 5, S2, S3 and S4 as 300 dpi PNG
   manuscript.md                manuscript text at revision 1.1, kept as a record
   references.txt               reference list, numbered as submitted
 data/README.md                 where every input file must be placed

@@ -79,3 +79,38 @@ assert ((t.rsa_lo<=t.spearman_rsa)&(t.spearman_rsa<=t.rsa_hi)&(t.packing_lo<=t.s
 low=t.loc[('F8','model vs 2R7E','pLDDT below 50')]; assert low.rsa_lo<0<low.rsa_hi
 assert (P/'figures'/'Figure_S3_Model_vs_crystal.png').exists()
 print('Model-against-crystal checks passed: band counts add up, quoted correlations match, agreement below pLDDT 50 is indistinguishable from zero.')
+
+# --- v1.5 structural benchmark on confidently predicted and crystal-observed residues ---
+n=pd.read_csv(R/'cohort_by_confidence.csv').set_index(['gene','pLDDT_band'])
+q=pd.read_csv(R/'confident_residue_benchmark.csv').set_index(['gene','residue_set','feature'])
+v=pd.read_csv(R/'confident_residue_models.csv').set_index(['gene','residue_set','feature_set'])
+e=pd.read_csv(R/'confident_residue_paired_differences.csv').set_index(['gene','residue_set','comparator'])
+for g,tot in (('F8',855),('F9',386)):
+    assert n.loc[(g,'all'),['severe','moderate']].sum()==tot
+    assert n.loc[g].loc[['below 50','50 to 70','70 to 90','90 and above'],['severe','moderate']].values.sum()==tot
+assert n.loc[('F8','70 and above'),['severe','moderate']].sum()==798 and n.loc[('F9','70 and above'),['severe','moderate']].sum()==323
+# on all substitutions the subset script must return the published single-feature AUROCs and models
+for (g,f),want in all_.items():
+    assert np.isclose(q.AUROC[(g,'all substitutions',f)],want,atol=5e-4),(g,f)
+for g in ('F8','F9'):
+    for fs in ('published 4 scores','combined'):
+        assert np.isclose(v.CV_AUROC[(g,'all substitutions',fs)],m.CV_AUROC[(g,fs)],atol=5e-4),(g,fs)
+# and the pooled paired differences of Table 1, panel A
+for (g,c),r in pooled.iterrows():
+    if c in ('REVEL','pLDDT'):
+        x=e.loc[(g,'all substitutions',{'REVEL':'REVEL','pLDDT':'plddt'}[c])]
+        assert np.isclose(x.AM_minus,r.delta_AUC,atol=5e-4) and np.isclose(x.lcl,r.lcl,atol=1e-3) and np.isclose(x.ucl,r.ucl,atol=1e-3),(g,c)
+# values quoted in the README and supplement S9
+for key,want in [(('F8','pLDDT 70 and above','rsa'),(.615,.576,.656)),(('F8','pLDDT 70 and above','AM'),(.608,.568,.648)),
+                 (('F8','observed in a crystal structure','rsa_crystal'),(.598,.559,.638)),(('F8','observed in a crystal structure','rsa'),(.619,.581,.658)),
+                 (('F9','pLDDT 70 and above','AM'),(.615,.549,.681)),(('F9','pLDDT 70 and above','rsa'),(.512,.448,.575)),
+                 (('F8','pLDDT below 70','AM'),(.381,.241,.524))]:
+    assert np.allclose(q.loc[key,['AUROC','lo','hi']].astype(float),want,atol=5e-4),(key,q.loc[key,['AUROC','lo','hi']].tolist())
+for key,want in [(('F8','pLDDT 70 and above','combined'),(.621,.582,.657)),(('F9','pLDDT 70 and above','combined'),(.558,.496,.624))]:
+    assert np.allclose(v.loc[key,['CV_AUROC','lo','hi']].astype(float),want,atol=5e-4),key
+for key,want in [(('F8','pLDDT 70 and above','rsa'),(-.007,-.056,.041)),(('F8','observed in a crystal structure','rsa_crystal'),(.006,-.043,.055)),
+                 (('F8','pLDDT 70 and above','model: combined'),(-.012,-.046,.021)),(('F9','pLDDT 70 and above','model: combined'),(.057,-.002,.119)),
+                 (('F8','pLDDT 70 and above','REVEL'),(.051,.008,.094)),(('F9','pLDDT 70 and above','REVEL'),(.015,-.047,.079))]:
+    assert np.allclose(e.loc[key,['AM_minus','lcl','ucl']].astype(float),want,atol=5e-4),(key,e.loc[key,['AM_minus','lcl','ucl']].tolist())
+assert (e.draws==200000).all() and (P/'figures'/'Figure_S4_Confident_residues.png').exists()
+print('Confident-residue checks passed: full-cohort rows equal the published tables, quoted subset values match.')

@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.5.0 — 26 December 2026
+
+- The structural benchmark is repeated on substitutions at residues with pLDDT
+  of 70 or more, on those at residues a crystal structure resolves, and with
+  burial and packing density taken from the crystal structures
+  (`confident_residues.py`, supplement S9). 57 of 855 *F8* and 63 of 386 *F9*
+  substitutions lie at residues with pLDDT below 70.
+- The structural results hold. At pLDDT of 70 or more, *F8* burial gives 0.615
+  (0.576 to 0.656) and AlphaMissense 0.608 (0.568 to 0.648); burial from the
+  crystal gives 0.598 (0.559 to 0.638). The cross-validated combined model
+  gives 0.621 (0.582 to 0.657) in *F8* and 0.558 (0.496 to 0.624) in *F9*.
+- In this subset the *F8* difference, AlphaMissense minus REVEL, is 0.051
+  (0.008 to 0.094), against 0.038 (−0.002 to 0.078) over all substitutions. The
+  subset was chosen after the primary analysis and is reported as exploratory.
+- Paired differences in the new tables use ten runs of 20,000 draws pooled to
+  200,000, as in `bootstrap_stability.py`. On all substitutions the script
+  returns the published single-feature AUROCs, models and pooled differences,
+  and `check_revision.py` confirms this.
+- New tables: `results/cohort_by_confidence.csv`,
+  `results/confident_residue_benchmark.csv`,
+  `results/confident_residue_models.csv` and
+  `results/confident_residue_paired_differences.csv`. New figure:
+  `figures/Figure_S4_Confident_residues.png`.
+- `model_vs_crystal.py` can now be imported; its results are unchanged.
+- No number in the primary analysis or in supplement S7 changes.
+
 ## v1.4.0 — 26 December 2026
 
 - New check of burial and packing density, the two residue-level features with
@@ -19,9 +45,8 @@
   `figures/Figure_S3_Model_vs_crystal.png`.
 - `check_revision.py` checks the new tables. `requirements.txt` adds Biopython,
   which only `model_vs_crystal.py` needs.
-- No published number changes. The submitted manuscript cites version 1.3.0 and
-  its supplement does not contain this check. The structural benchmark has not
-  been rerun on confident residues only.
+- No published number changes. The rerun of the structural benchmark on
+  confident residues followed in version 1.5.0.
 
 ## v1.3.0 — 26 December 2026
 

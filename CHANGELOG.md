@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.3.0 — 26 December 2026
+
+- Paired AUROC differences on the primary endpoint re-estimated with ten
+  independent runs of 20,000 residue-cluster bootstrap draws, pooled to 200,000
+  (`bootstrap_stability.py`, supplement S8). The *F8* AlphaMissense minus REVEL
+  interval includes zero in every run (pooled −0.002 to 0.078); the lower limit
+  of 0.001 at 2,500 draws was Monte Carlo error. The manuscript now reports the
+  pooled intervals for the paired differences in Table 1, panel A.
+- New tables: `results/paired_difference_stability.csv` and
+  `results/paired_difference_draw_count_check.csv` (200 repeats of the
+  2,500-draw bootstrap). `results/paired_auc_differences_v1.csv` keeps the
+  2,500-draw values as first computed.
+- Reference 38 was dropped from the submitted manuscript; `references.txt`
+  now lists 37 references.
+
 ## v1.2.0 — 23 December 2026
 
 - Structural and physicochemical feature benchmark against the AlphaFold DB v6

@@ -45,6 +45,13 @@ residues, so substitutions at the same position stay together. The curated
 samples are small and are not independent of the scores, because computational
 evidence is one of the criteria used to make those assertions.
 
+On the primary endpoint AlphaMissense is numerically higher than REVEL, by
+0.038 in *F8* (−0.002 to 0.078) and 0.034 in *F9* (−0.020 to 0.089). Both
+intervals include zero. These two intervals come from 200,000 pooled draws. With
+2,500 draws the *F8* lower limit was 0.001; ten independent runs of 20,000 draws
+put it between −0.002 and −0.001, so the positive limit was Monte Carlo error
+(`review2026/results/paired_difference_stability.csv`).
+
 Two further checks agree with this result:
 
 - **Within one position.** Where a single residue carries both a severe and a
@@ -111,9 +118,12 @@ python review2026/structural_features.py \
 
 # 3. confirm that every published number reproduces
 python review2026/check_revision.py
+
+# 4. stability of the paired differences on the primary endpoint (ten runs of 20,000 draws)
+python review2026/bootstrap_stability.py <matched_benchmark_variants.csv>
 ```
 
-Random seeds are fixed in the scripts (`20261222`). Step 2 takes a few minutes;
+Random seeds are fixed in the scripts (`20261222`; `20261226` to `20261235` for step 4). Step 2 takes a few minutes;
 most of that time goes to the nested cross-validation and the within-position
 bootstrap. The direction of every structural feature is fixed in the script
 before any AUROC is computed, and UniProt `VARIANT` and `MUTAGEN` records are
@@ -141,6 +151,7 @@ review2026/
   structural_features.py       structural and physicochemical benchmark and models, Figure 5
   haemophilia_pymol_session.py PyMOL session behind Figure 4 and supplementary Figure S2
   audit_rows.py                traces each analysed row to its source row (needs restricted inputs)
+  bootstrap_stability.py       reruns the paired differences with 20,000 draws in ten runs (supplement S8)
   check_revision.py            confirms every published number from the result tables
   results/                     aggregate tables behind every reported number (no per-variant labels)
   figures/                     Figures 1-3 as vector PDF and 250 dpi PNG; Figures 4, 5 and S2 as 300 dpi PNG

@@ -14,7 +14,7 @@ derived row-for-row from the restricted sources in section 3.
 
 | Path relative to repo root | Used for |
 |---|---|
-| `peer_revision/results/matched_benchmark_variants.csv` | matched four-score complete cases |
+| `peer_revision/results/matched_benchmark_variants.csv` | matched four-score complete cases; also the argument of `bootstrap_stability.py` |
 | `peer_revision/results/paired_predictor_benchmark.csv` | paired AUROC differences |
 | `peer_revision/results/revel_observed_snv_matches.csv` | REVEL allele mapping (audit only) |
 | `closure/results/cdc_variant_severity.csv` | historical severity flags per substitution |
